@@ -1,0 +1,733 @@
+/* --- CONFIGURACIÓN DE MARCA --- */
+:root {
+    --dorado: #b58d10;
+    --dorado-hover: #d4af37;
+    --oscuro: #2c2c2c;
+    --crema-fondo: #fdfaf5;
+    --blanco: #ffffff;
+    --gris-suave: #f4f4f4;
+    --fuente-principal: 'Montserrat', sans-serif;
+}
+
+/* --- RESET Y BASE --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--fuente-principal);
+    background-color: var(--crema-fondo);
+    color: var(--oscuro);
+    line-height: 1.6;
+}
+
+/* --- HEADER --- */
+header {
+    background-color: var(--blanco);
+    padding: 20px;
+    text-align: center;
+    border-bottom: 4px solid var(--dorado);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+header h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700; /* Negrita para que tenga presencia */
+    letter-spacing: 4px; /* Espaciado entre letras para el toque pro */
+    text-transform: uppercase; /* Todo en mayúsculas para más impacto */
+    color: #2d3436; /* Un gris muy oscuro, más elegante que el negro puro */
+    margin: 0;
+    font-size: 1.8rem;
+}
+
+header span {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 300; /* Letra finita para contrastar con el nombre */
+    letter-spacing: 2px;
+    text-transform: lowercase;
+    color: #636e72;
+    font-size: 0.9rem;
+    display: block;
+    margin-top: -5px; /* Para que quede pegadito al nombre */
+}
+
+.cart-toggle {
+    margin-top: 15px;
+    background: var(--oscuro);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.cart-toggle:hover {
+    background: var(--dorado);
+}
+
+/* --- MENÚ DE LÍNEAS (CAJAS) --- */
+.menu-categorias {
+    max-width: 1100px;
+    margin: 40px auto;
+    text-align: center;
+}
+
+.menu-categorias h2 {
+    margin-bottom: 30px;
+    font-weight: 300;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.categorias-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+    padding: 0 20px;
+}
+
+.categorias-grid button {
+    background: var(--blanco);
+    border: 1px solid #ddd;
+    padding: 25px 10px;
+    border-radius: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.categorias-grid button:hover {
+    background-color: var(--dorado);
+    color: white;
+    border-color: var(--dorado);
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(181, 141, 16, 0.3);
+}
+
+/* --- SECCIÓN PRODUCTOS --- */
+#seccion-productos {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.controles-navegacion {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.btn-volver {
+    background: none;
+    border: 1px solid var(--dorado);
+    color: var(--dorado);
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.btn-volver:hover {
+    background: var(--dorado);
+    color: white;
+}
+
+.productos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 30px;
+}
+
+.producto-card {
+    background: var(--blanco);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    transition: 0.3s;
+}
+
+.producto-card:hover {
+    transform: translateY(-8px);
+}
+
+.producto-card img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+}
+
+.info {
+    padding: 20px;
+    text-align: center;
+}
+
+.descripcion {
+    font-size: 0.85rem;
+    color: #777;
+    font-style: italic;
+    margin: 10px 0;
+}
+
+.info select {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 5px;
+    border: 1px solid #ddd;
+}
+
+.btn-agregar {
+    width: 100%;
+    padding: 12px;
+    background: var(--oscuro);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-agregar:hover {
+    background: var(--dorado);
+}
+
+/* --- CARRITO SIDEBAR --- */
+.cart-sidebar {
+    position: fixed;
+    right: -400px;
+    top: 0;
+    width: 380px;
+    height: 100%;
+    background: var(--blanco);
+    z-index: 2000;
+    transition: 0.4s cubic-bezier(0.7, 0, 0.3, 1);
+    padding: 30px;
+    box-shadow: -10px 0 30px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+}
+
+.cart-sidebar.open {
+    right: 0;
+}
+
+.cart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid var(--gris-suave);
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+.btn-cerrar-x {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+#cart-items {
+    list-style: none;
+    flex-grow: 1;
+    overflow-y: auto;
+}
+
+#cart-items li {
+    padding: 15px 0;
+    border-bottom: 1px solid var(--gris-suave);
+    display: flex;
+    justify-content: space-between;
+}
+
+.cart-footer {
+    padding-top: 20px;
+    border-top: 2px solid var(--gris-suave);
+}
+
+.btn-whatsapp {
+    width: 100%;
+    padding: 15px;
+    background: #25d366;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 1rem;
+    margin: 10px 0;
+    cursor: pointer;
+}
+
+/* --- UTILIDADES --- */
+.seccion-oculta {
+    display: none;
+}
+
+@media (max-width: 500px) {
+    .cart-sidebar {
+        width: 100%;
+    }
+}
+/* El Modal (fondo) */
+.modal {
+  display: none; 
+  position: fixed; 
+  z-index: 2000; 
+  padding-top: 50px; 
+  left: 0;
+  top: 0;
+  width: 100%; 
+  height: 100%; 
+  background-color: rgba(0,0,0,0.9); 
+}
+
+/* Foto adentro del modal */
+.modal-contenido {
+  margin: auto;
+  display: block;
+  width: 80%;
+  max-width: 700px;
+  border-radius: 10px;
+  animation: zoom 0.3s;
+}
+
+@keyframes zoom {
+  from {transform:scale(0)} 
+  to {transform:scale(1)}
+}
+
+/* Botón de cerrar */
+.cerrar-modal {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+    color: #f1f1f1;
+    font-size: 40px;
+    font-weight: bold;
+    cursor: pointer; /* Esto hace que aparezca la manito */
+    z-index: 10001; /* Siempre arriba de la foto */
+}
+
+/* Texto del epígrafe */
+#caption {
+  margin: auto;
+  display: block;
+  width: 80%;
+  max-width: 700px;
+  text-align: center;
+  color: #ccc;
+  padding: 10px 0;
+  font-family: 'Montserrat', sans-serif;
+}
+/* Banner de Condiciones */
+.banner-info-mayorista {
+    display: flex;
+    justify-content: space-around;
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 10px;
+    margin: 15px 0;
+    border: 1px solid #ddd;
+    font-size: 0.9rem;
+}
+
+/* Buscador */
+.buscador-container {
+    margin-bottom: 20px;
+}
+#input-busqueda {
+    width: 100%;
+    padding: 12px;
+    border-radius: 25px;
+    border: 2px solid #e0e0e0;
+    outline: none;
+    font-size: 1rem;
+    transition: 0.3s;
+}
+#input-busqueda:focus {
+    border-color: #ff4757; /* El color de tu marca */
+}
+
+/* Botón Flotante WA */
+.btn-float-wa {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #25d366;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    z-index: 1000;
+    transition: 0.3s;
+}
+.btn-float-wa:hover { transform: scale(1.1); }
+.btn-float-wa img { width: 35px; }
+/* Hero Banner Home */
+.hero-home {
+    background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), 
+                url('fotos/banner-home.jpg'); /* Si no tenés foto, usa un color sólido o degradado */
+    background-size: cover;
+    background-position: center;
+    height: 250px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.hero-overlay h2 { font-size: 1.8rem; margin-bottom: 5px; }
+.badge-mayorista {
+    background: #ff4757;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+/* Títulos con líneas */
+.titulo-home {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+.linea-decorativa {
+    height: 2px;
+    background: #eee;
+    flex-grow: 1;
+}
+
+/* Ventajas abajo */
+.ventajas-home {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 40px;
+    padding: 20px;
+    background: #fdfdfd;
+    border-radius: 10px;
+}
+.ventaja { text-align: center; }
+.ventaja span { font-size: 2rem; display: block; margin-bottom: 10px; }
+.ventaja h4 { font-size: 0.8rem; color: #666; }
+
+/* Mejorar los botones de las categorías */
+.categorias-grid button {
+    background: white;
+    border: 1px solid #eee;
+    padding: 25px 15px;
+    border-radius: 12px;
+    font-weight: bold;
+    transition: 0.3s;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+.categorias-grid button:hover {
+    transform: translateY(-5px);
+    border-color: #ff4757;
+    color: #ff4757;
+}
+/* Hero Banner Home */
+.hero-home {
+    background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), 
+                url('fotos/banner-home.jpg'); /* Si no tenés foto, usa un color sólido o degradado */
+    background-size: cover;
+    background-position: center;
+    height: 250px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.hero-overlay h2 { font-size: 1.8rem; margin-bottom: 5px; }
+.badge-mayorista {
+    background: #ff4757;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+/* Títulos con líneas */
+.titulo-home {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+.linea-decorativa {
+    height: 2px;
+    background: #eee;
+    flex-grow: 1;
+}
+
+/* Ventajas abajo */
+.ventajas-home {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 40px;
+    padding: 20px;
+    background: #fdfdfd;
+    border-radius: 10px;
+}
+.ventaja { text-align: center; }
+.ventaja span { font-size: 2rem; display: block; margin-bottom: 10px; }
+.ventaja h4 { font-size: 0.8rem; color: #666; }
+
+/* Mejorar los botones de las categorías */
+.categorias-grid button {
+    background: white;
+    border: 1px solid #eee;
+    padding: 25px 15px;
+    border-radius: 12px;
+    font-weight: bold;
+    transition: 0.3s;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+.categorias-grid button:hover {
+    transform: translateY(-5px);
+    border-color: #ff4757;
+    color: #ff4757;
+}
+/* AJUSTES PARA CELULARES */
+@media (max-width: 600px) {
+    /* El banner principal baja un poco la altura para que no ocupe toda la pantalla */
+    .hero-home {
+        height: 180px;
+        margin-bottom: 20px;
+    }
+
+    .hero-overlay h2 {
+        font-size: 1.3rem;
+    }
+
+    /* Las categorías en el celu se ven mejor de a 2 columnas */
+    .categorias-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+        padding: 10px;
+    }
+
+    /* Los productos se ven de a 1 por fila para que la foto sea grande */
+    .productos-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    /* Banner mayorista: los ítems uno abajo del otro */
+    .banner-info-mayorista {
+        flex-direction: column;
+        gap: 8px;
+        text-align: center;
+    }
+
+    /* Botones más grandes para el dedo */
+    .talle-btn {
+        width: 45px;
+        height: 45px;
+        font-size: 1.1rem;
+    }
+
+    .btn-agregar {
+        padding: 15px;
+        font-size: 1rem;
+    }
+
+    /* El carrito ocupa casi toda la pantalla en el celu */
+    .cart-sidebar {
+        width: 90%;
+    }
+}
+/* Aviso de IVA */
+.alerta-iva {
+    background-color: #fff4e5;
+    color: #664d03;
+    padding: 10px;
+    border-radius: 8px;
+    margin: 10px 0;
+    font-size: 0.9rem;
+    text-align: center;
+    border: 1px solid #ffe69c;
+}
+
+/* Footer Profesional */
+.footer-marca {
+    background-color: #f8f9fa;
+    padding: 40px 20px 20px;
+    margin-top: 50px;
+    border-top: 1px solid #eee;
+    color: #2d3436;
+}
+
+/* Para el contenedor del footer usa max-width */
+.footer-container {
+    max-width: 1200px; 
+    margin: 0 auto;
+    display: grid;
+    /* ... resto del código */
+}
+
+/* Para la adaptación a celulares usa max-width */
+@media (max-width: 600px) {
+    .footer-container {
+        text-align: center;
+    }
+    /* ... resto de tus ajustes de celu */
+}
+
+.footer-info h3, .footer-contacto h3 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.footer-info p, .footer-contacto p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #636e72;
+}
+
+.footer-contacto a {
+    color: #ff4757;
+    text-decoration: none;
+}
+
+.footer-copy {
+    text-align: center;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+    font-size: 0.8rem;
+    color: #b2bec3;
+}
+
+/* Ajuste para Celulares */
+@media (max-width: 600px) {
+    .footer-container {
+        text-align: center;
+    }
+}
+/* Estilo del Preloader */
+#preloader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999; /* Siempre arriba de todo */
+    transition: opacity 0.5s ease;
+}
+
+.loader-content { text-align: center; }
+
+.loader-content h2 {
+    letter-spacing: 5px;
+    margin-bottom: 20px;
+    color: #2d3436;
+}
+
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid #ff4757; /* El color de tu marca */
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 15px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Clase para ocultarlo cuando esté listo */
+.fade-out {
+    opacity: 0;
+    pointer-events: none;
+}
+/* --- SOLO EL BOTÓN DE REGRESO (SIN TOCAR EL RESTO) --- */
+.btn-cerrar-simple {
+    background: transparent !important;
+    border: 1px solid #333 !important;
+    color: #333 !important;
+    padding: 10px 20px !important;
+    width: 100% !important;
+    margin-top: 15px !important;
+    cursor: pointer !important;
+    font-family: 'Montserrat', sans-serif !important;
+    font-size: 0.9rem !important;
+    letter-spacing: 1px !important;
+    transition: all 0.3s ease !important;
+    text-transform: uppercase !important;
+    display: block !important;
+    text-align: center !important;
+}
+
+.btn-cerrar-simple:hover {
+    background: #333 !important;
+    color: #fff !important;
+}
+/* BOTÓN VOLVER INFERIOR - SOLO PARA CELULAR */
+.contenedor-volver-inferior {
+    display: none; /* Por defecto oculto en PC */
+    padding: 30px 20px;
+    text-align: center;
+}
+
+@media (max-width: 600px) {
+    .contenedor-volver-inferior {
+        display: block; /* Solo se ve en el celu */
+    }
+    
+    .btn-volver-pro {
+        width: 100%;
+        padding: 15px;
+        background-color: var(--oscuro);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-family: 'Montserrat', sans-serif;
+        font-weight: bold;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+}

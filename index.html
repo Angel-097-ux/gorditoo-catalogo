@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GORDITOO baby shoes | Catálogo 2026</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&display=swap" rel="stylesheet">
+   <link rel="icon" type="image/png" href="fotos/OTOÑO-INVIERNO 2026/favicon.png">
+</head>
+<body>
+
+<div id="preloader">
+    <div class="loader-content">
+        <h2>GORDITOO</h2>
+        <div class="spinner"></div>
+        <p>Cargando Colección 2026...</p>
+    </div>
+</div>
+
+<header>
+    <div class="header-content">
+        <h1>GORDITOO</h1>
+        <span>baby shoes</span>
+    </div>
+    <button class="cart-toggle" id="btn-carrito-header">
+        🛒 Pedido (<span id="cart-count">0</span>)
+    </button>
+</header>
+
+<main>
+    <section class="menu-categorias" id="seccion-menu">
+        <div class="hero-home">
+            <div class="hero-overlay">
+                <h2>Calzado Infantil no caminantes</h2>
+                <p>Temporada Otoño - Invierno 2026</p>
+                <span class="badge-mayorista">Venta Exclusiva Mayorista</span>
+            </div>
+        </div>
+        <div class="titulo-home">
+            <div class="linea-decorativa"></div>
+            <h3>Explorar Nuestras Líneas</h3>
+            <div class="linea-decorativa"></div>
+        </div>
+        <div class="categorias-grid" id="categorias-grid"></div>
+        <div class="ventajas-home">
+            <div class="ventaja"><span>🏭</span><h4>Fábrica Directa</h4></div>
+            <div class="ventaja"><span>📦</span><h4>Envíos a Todo el País</h4></div>
+            <div class="ventaja"><span>⭐</span><h4>Calidad Garantizada</h4></div>
+        </div>
+    </section>
+
+    <section id="seccion-productos" class="seccion-oculta">
+        <div class="header-productos">
+            <button class="btn-volver" id="btn-volver">⬅ Volver a líneas</button>
+            <h2 id="titulo-categoria">Línea</h2>
+        </div>
+        <div class="banner-info-mayorista">
+            <div class="info-item">📦 <strong>Mínimo:</strong> 5 Artículos</div>
+            <div class="info-item">🚚 <strong>Envíos:</strong> Todo el País</div>
+            <div class="info-item">💳 <strong>Pagos:</strong> Efectivo / Transf.</div>
+        </div>
+        <div class="buscador-container">
+            <input type="text" id="input-busqueda" placeholder="Buscar Art. (ej: 130)...">
+        </div>
+        <div id="contenedor-productos" class="productos-grid"></div>
+    </section>
+    <div class="contenedor-volver-inferior">
+    <button class="btn-volver-pro" onclick="document.getElementById('btn-volver').click()">
+        <span>←</span> Volver a las Líneas
+    </button>
+</div>
+
+    <div class="alerta-iva">⚠️ Los precios exhibidos <strong>no incluyen IVA</strong>.</div>
+
+    <footer class="footer-marca">
+        <div class="footer-container">
+            <div class="footer-info">
+                <h3>Sobre GORDITOO</h3>
+                <p>Somos fabricantes apasionados por el calzado infantil. Diseños exclusivos y calidad nacional.</p>
+            </div>
+            <div class="footer-contacto">
+                <h3>Contacto Directo</h3>
+                <p><strong>Representante:</strong> Angel Calveira</p>
+                <p>📍 Santa Fe Capital</p>
+                <p>📧 angelcalveira@hotmail.com</p>
+                <p>📱 3426112097</p>
+            </div>
+        </div>
+        <div class="footer-copy"><p>&copy; 2026 GORDITOO</p></div>
+    </footer>
+</main>
+
+<a href="https://wa.me/5493426112097" class="btn-float-wa" target="_blank">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="Chat">
+</a>
+
+<aside id="cart-sidebar" class="cart-sidebar">
+    <div class="cart-header">
+        <h3>Tu Pedido</h3>
+        <button class="btn-cerrar-x" id="btn-cerrar-pedido">×</button>
+    </div>
+    <ul id="cart-items"></ul>
+    <div class="cart-footer">
+        <div class="footer-stats">
+            <p>Artículos: <span id="cant-items-footer">0</span></p>
+            <p><strong>Total: $<span id="total-precio-footer">0</span></strong></p>
+        </div>
+        <button class="btn-whatsapp" id="btn-enviar-wa">Confirmar por WhatsApp</button>
+        <button class="btn-cerrar-simple" id="btn-continuar">Seguir comprando</button>
+    </div>
+</aside>
+
+<div id="modal-foto" class="modal">
+    <span class="cerrar-modal" id="btn-cerrar-modal">&times;</span>
+    <img class="modal-contenido" id="foto-grande">
+    <div id="caption"></div>
+</div>
+
+<script type="module" src="script.js"></script>
+</body>
+</html>
