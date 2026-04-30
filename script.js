@@ -11,7 +11,7 @@ function quitarLoader() {
     if (loader) loader.classList.add('fade-out');
 }
 window.addEventListener('load', () => setTimeout(quitarLoader, 800));
-setTimeout(quitarLoader, 4000); // Si falla algo, se quita a los 4 seg sí o sí.
+setTimeout(quitarLoader, 4000); 
 
 // --- ESTRUCTURA ---
 const estructuraGorditoo = [
@@ -94,7 +94,7 @@ function actualizarCarrito() {
     
     const lista = document.getElementById('cart-items');
     lista.innerHTML = carrito.map((item, idx) => `
-        <li>Art. ${item.id} (${item.talle}) - $${item.precio} 
+        <li>Art. ${item.id} (${item.talle}) - $${item.precio.toLocaleString('es-AR')} 
         <button onclick="window.eliminar(${idx})">❌</button></li>
     `).join('');
 }
@@ -111,14 +111,27 @@ const toggleCart = () => document.getElementById('cart-sidebar').classList.toggl
 document.getElementById('btn-carrito-header').onclick = toggleCart;
 document.getElementById('btn-cerrar-pedido').onclick = toggleCart;
 
+// --- ENVÍO WHATSAPP CORREGIDO ---
 document.getElementById('btn-enviar-wa').onclick = () => {
-    if (carrito.length === 0) return alert("Vacio");
-    let msg = "👟 *PEDIDO GORDITOO*\n\n";
-    carrito.forEach(i => msg += `- Art ${i.id} (Talle ${i.talle})\n`);
+    if (carrito.length === 0) return alert("Tu pedido está vacío");
+    
+    let totalPedido = carrito.reduce((acc, i) => acc + i.precio, 0);
+    
+    let msg = "👟 *NUEVO PEDIDO - GORDITOO*\n";
+    msg += "--------------------------\n";
+    
+    carrito.forEach(i => {
+        msg += `• Art ${i.id} (Talle ${i.talle}) - $${i.precio.toLocaleString('es-AR')}\n`;
+    });
+    
+    msg += "--------------------------\n";
+    msg += `*TOTAL ESTIMADO: $${totalPedido.toLocaleString('es-AR')}*\n\n`;
+    msg += "_(Precios sujetos a IVA según corresponda)_";
+
     window.open(`https://wa.me/5493426112097?text=${encodeURIComponent(msg)}`);
 };
 
-// --- FUNCIONES PARA EL MODAL DE FOTOS ---
+// --- MODAL DE FOTOS ---
 window.agrandarFoto = (src, titulo) => {
     const modal = document.getElementById("modal-foto");
     const imgModal = document.getElementById("foto-grande");
@@ -131,24 +144,18 @@ window.agrandarFoto = (src, titulo) => {
     }
 };
 
-// FUNCIÓN PARA CERRAR EL MODAL
 const cerrarModal = () => {
     const modal = document.getElementById("modal-foto");
     if (modal) modal.style.display = "none";
 };
 
-// 1. Cerrar al tocar la X
 document.getElementById('btn-cerrar-modal').onclick = cerrarModal;
 
-// 2. Cerrar al tocar cualquier parte negra (afuera de la foto)
 window.onclick = (event) => {
     const modal = document.getElementById("modal-foto");
-    if (event.target === modal) {
-        cerrarModal();
-    }
+    if (event.target === modal) cerrarModal();
 };
 
-// 3. Cerrar con la tecla Escape (por si están en compu)
 document.addEventListener('keydown', (e) => {
     if (e.key === "Escape") cerrarModal();
 });
@@ -160,4 +167,5 @@ document.getElementById('input-busqueda').oninput = (e) => {
         c.style.display = c.querySelector('h3').innerText.toLowerCase().includes(t) ? "block" : "none";
     });
 };
+
 document.getElementById('btn-continuar').onclick = toggleCart;
